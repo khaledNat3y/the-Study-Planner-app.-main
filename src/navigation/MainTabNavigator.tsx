@@ -2,12 +2,14 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 
+import HomeScreen from '../features/home/screen/homeScreen';
 import TasksScreen from '../features/tasks/screen/TasksScreen';
 import PlannerScreen from '../features/planner/screen/PlannerScreen';
 import CategoriesScreen from '../features/categories/screen/CategoriesScreen';
 import ProgressScreen from '../features/progress/screen/ProgressScreen';
 
 export type MainTabParamList = {
+  Home: undefined;
   Tasks: undefined;
   Planner: undefined;
   Categories: undefined;
@@ -19,7 +21,7 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 export default function MainTabNavigator() {
   return (
     <Tab.Navigator
-      initialRouteName="Tasks"
+      initialRouteName="Home"
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: '#4F46E5',
@@ -34,6 +36,7 @@ export default function MainTabNavigator() {
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
         tabBarIcon: ({ color, size, focused }) => {
           const icons: Record<keyof MainTabParamList, keyof typeof Ionicons.glyphMap> = {
+            Home: focused ? 'home' : 'home-outline',
             Tasks: focused ? 'checkbox' : 'checkbox-outline',
             Planner: focused ? 'calendar' : 'calendar-outline',
             Categories: focused ? 'grid' : 'grid-outline',
@@ -43,6 +46,7 @@ export default function MainTabNavigator() {
         },
       })}
     >
+      <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Tasks" component={TasksScreen} />
       <Tab.Screen name="Planner" component={PlannerScreen} />
       <Tab.Screen name="Categories" component={CategoriesScreen} />
