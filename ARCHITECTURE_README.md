@@ -1,0 +1,75 @@
+# Study Planner – src architecture
+
+The agreed feature-based `src/` architecture has been added to this project.
+
+## Important
+- Existing source files from the uploaded project were preserved to avoid deleting working code or breaking its current imports.
+- New Study Planner modules are scaffold files containing TODO comments only.
+- The existing `features/home`, `context/AboutContext.tsx`, and legacy authentication implementation belong to the previous app and have not been converted to Study Planner behavior.
+- Before using the app as the Study Planner submission, replace the old app-specific auth/API logic with the Study Planner backend contract and wire `App.tsx` to the new root navigation.
+- No backend implementation, UI screens, or business logic was generated in this architecture-only change.
+
+## New modules
+- `src/components/common/AppButton.tsx`
+- `src/components/common/AppInput.tsx`
+- `src/components/common/AppLoader.tsx`
+- `src/components/common/AppHeader.tsx`
+- `src/components/common/EmptyState.tsx`
+- `src/components/layout/ScreenContainer.tsx`
+- `src/components/layout/TabBar.tsx`
+- `src/constants/colors.ts`
+- `src/constants/priorities.ts`
+- `src/constants/categories.ts`
+- `src/context/AuthContext.tsx`
+- `src/context/ThemeContext.tsx`
+- `src/features/auth/components/ui/AuthButton.tsx`
+- `src/features/auth/components/ui/AuthInput.tsx`
+- `src/features/tasks/components/TaskCard.tsx`
+- `src/features/tasks/components/TaskForm.tsx`
+- `src/features/tasks/components/TaskPriority.tsx`
+- `src/features/tasks/components/TaskCategory.tsx`
+- `src/features/tasks/components/TaskDatePicker.tsx`
+- `src/features/tasks/components/TaskActions.tsx`
+- `src/features/tasks/hooks/useTasks.ts`
+- `src/features/tasks/navigation/TasksNavigator.tsx`
+- `src/features/tasks/screen/TasksScreen.tsx`
+- `src/features/tasks/screen/AddTaskScreen.tsx`
+- `src/features/tasks/screen/EditTaskScreen.tsx`
+- `src/features/tasks/service/tasks.service.ts`
+- `src/features/tasks/styles/styles.ts`
+- `src/features/tasks/types/task.types.ts`
+- `src/features/categories/components/CategoryCard.tsx`
+- `src/features/categories/hooks/useCategories.ts`
+- `src/features/categories/screen/CategoriesScreen.tsx`
+- `src/features/categories/service/categories.service.ts`
+- `src/features/categories/styles/styles.ts`
+- `src/features/categories/types/category.types.ts`
+- `src/features/planner/components/PlannerHeader.tsx`
+- `src/features/planner/components/DailyView.tsx`
+- `src/features/planner/components/WeeklyView.tsx`
+- `src/features/planner/components/PlannerTaskCard.tsx`
+- `src/features/planner/hooks/usePlanner.ts`
+- `src/features/planner/screen/PlannerScreen.tsx`
+- `src/features/planner/service/planner.service.ts`
+- `src/features/planner/styles/styles.ts`
+- `src/features/planner/types/planner.types.ts`
+- `src/features/progress/components/ProgressCard.tsx`
+- `src/features/progress/components/ProgressBar.tsx`
+- `src/features/progress/components/CompletedTaskCard.tsx`
+- `src/features/progress/hooks/useProgress.ts`
+- `src/features/progress/screen/ProgressScreen.tsx`
+- `src/features/progress/screen/CompletedTasksScreen.tsx`
+- `src/features/progress/service/progress.service.ts`
+- `src/features/progress/styles/styles.ts`
+- `src/features/progress/types/progress.types.ts`
+- `src/hooks/useDebounce.ts`
+- `src/hooks/useTheme.ts`
+- `src/navigation/MainTabNavigator.tsx`
+- `src/theme/colors.ts`
+- `src/theme/typography.ts`
+- `src/theme/spacing.ts`
+- `src/types/navigation.types.ts`
+- `src/types/common.types.ts`
+- `src/utils/dateUtils.ts`
+- `src/utils/validation.ts`
+- `src/utils/helpers.ts`
