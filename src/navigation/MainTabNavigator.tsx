@@ -3,7 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 
 import HomeScreen from '../features/home/screen/homeScreen';
-import TasksScreen from '../features/tasks/screen/TasksScreen';
+import TasksNavigator from '../features/tasks/navigation/TasksNavigator';
 import PlannerScreen from '../features/planner/screen/PlannerScreen';
 import CategoriesScreen from '../features/categories/screen/CategoriesScreen';
 import ProgressScreen from '../features/progress/screen/ProgressScreen';
@@ -47,7 +47,7 @@ export default function MainTabNavigator() {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Tasks" component={TasksScreen} />
+      <Tab.Screen name="Tasks" component={TasksNavigator} />
       <Tab.Screen name="Planner" component={PlannerScreen} />
       <Tab.Screen name="Categories" component={CategoriesScreen} />
       <Tab.Screen name="Progress" component={ProgressScreen} />
